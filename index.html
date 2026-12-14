@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>FranchesxAI</title>
+	<link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="app">
+    <header class="header">
+	<h1>Franchesx AI</h1>
+	<p>Tú haces la pregunta y yo capaz te respondo</p>
+    </header>
+	
+    <section class="mensajes" id="mensajes"></section>
+    <div class="prompt">
+
+        <div class="comandos" id="comandos" hidden>
+            <span class="comandos_title">Comandos - Click to copy</span>
+            <div class="comandos_lista">
+                <button type="button" class="cmd-item">holiwis</button>
+                <button type="button" class="cmd-item">q sabei hacer?</button>
+                <button type="button" class="cmd-item">1 + 1?</button>
+                <button type="button" class="cmd-item">quien es batman?</button>
+                <button type="button" class="cmd-item">cual es el sentido de la vida?</button>
+                <button type="button" class="cmd-item">dame un consejo</button>
+                <button type="button" class="cmd-item">quién te creó?</button>
+                <button type="button" class="cmd-item">tienes más comandos?</button>
+            </div>
+        </div>
+
+        <form class="prompt_caja" id="chat_form">
+            <input type="text" id="user_input" placeholder="Escribe algo xd..." autocomplete="off"/>
+            <div class="prompt_toolbar">
+                <button type="button" class="btn_comandos" id="btn_comandos">
+                    [?] Comanditos
+                </button>
+                <button type="submit" class="btn_enviar" title="Enviar">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-up preview-icon"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+                </button>
+            </div>
+        </form>
+    </div>
+    </main>
+    <script src="logica.js"></script>
+</body>
+</html>

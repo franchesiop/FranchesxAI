@@ -1,0 +1,190 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #fbf1c7;
+  color: #3c3836;
+  font-family: system-ui, -apple-system, sans-serif;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.app {
+  width: 100%;
+  max-width: 920px;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  grid-template-rows: auto 1fr;
+  gap: 32px 48px;
+  align-items: start;
+}
+
+/* columna izquierda */
+.header {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.header h1 {
+  font-size: 2.3rem;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  margin-bottom: 8px;
+}
+
+.header p {
+  color: #7c6f64;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.prompt {
+  grid-column: 1;
+  grid-row: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.prompt_caja {
+  background: #f9f5d7;
+  border: 1px solid #3c3836;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: border-color 0.2s ease;
+}
+
+.prompt_caja:focus-within {
+  border-color: #d65d0e;
+}
+
+#user_input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #3c3836;
+  font-size: 0.95rem;
+  font-family: inherit;
+}
+
+#user_input::placeholder {
+  color: #928374;
+}
+
+.prompt_toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+button {
+  font-family: ui-monospace, monospace;
+  font-size: 0.82rem;
+  cursor: pointer;
+  border: 1px solid #3c3836;
+  background: transparent;
+  color: #3c3836;
+  padding: 6px 12px;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.1s ease;
+}
+
+button:hover {
+  background: #ebdbb2;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+.btn_enviar {
+  background: #d65d0e;
+  border-color: #d65d0e;
+  color: #fbf1c7;
+  font-weight: 600;
+}
+
+.btn_enviar:hover {
+  background: #af3a03;
+  border-color: #af3a03;
+}
+
+/* panel desplegable de comandos */
+.comandos:not([hidden]) {
+  border: 1px solid #bdae93;
+  background: #f9f5d7;
+  padding: 12px;
+  animation: entrar 0.2s ease;
+}
+
+.comandos_title {
+  display: block;
+  font-family: ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: #7c6f64;
+  margin-bottom: 10px;
+}
+
+.comandos_lista {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* consola derecha con marco desplazado */
+.mensajes {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  min-height: 340px;
+  background: #f9f5d7;
+  border: 1px solid #3c3836;
+  box-shadow: 10px 10px 0 -1px #fbf1c7, 10px 10px 0 0 #bdae93;
+  padding: 22px;
+  font-family: ui-monospace, monospace;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mensajes:empty::before {
+  content: "> esperando consulta...";
+  color: #928374;
+}
+
+.mensajes > * {
+  animation: entrar 0.25s ease;
+}
+
+@keyframes entrar {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* celular */
+@media (max-width: 720px) {
+  .app {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .mensajes {
+    grid-column: 1;
+    grid-row: 3;
+    min-height: 220px;
+  }
+}
